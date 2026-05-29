@@ -1,0 +1,32 @@
+CREATE DATABASE LocadoraBD;
+
+USE LocadoraBD;
+
+CREATE TABLE Diretorea (
+	Id INT PRIMARY KEY IDENTITY,
+	Nome VARCHAR (200) NOT NULL
+);
+
+CREATE TABLE Generos (
+	Id INT PRIMARY KEY IDENTITY,
+	Nome VARCHAR (200) NOT NULL UNIQUE 
+);
+
+CREATE TABLE Filmes ( 
+	Id INT PRIMARY KEY IDENTITY,
+	Titulo VARCHAR(150) NOT NULL,
+	Ano INT,
+	IdDiretor INT, 
+	FOREIGN KEY (IdDiretor)
+		REFERENCES Diretorea (Id)
+);
+
+CREATE TABLE FilmesGeneros (
+	Id INT PRIMARY KEY IDENTITY,
+	IdFilmes INT,
+	IdGenero INT,
+	FOREIGN KEY (IdFilmes )
+		REFERENCES Filmes(Id),
+	FOREIGN KEY (IdGenero)
+		REFERENCES Generos(Id)
+);
